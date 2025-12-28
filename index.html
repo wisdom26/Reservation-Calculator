@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>आरक्षण कैलकुलेटर</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container my-5">
+
+    <!-- Dark/Light Toggle -->
+    <div class="d-flex justify-content-end mb-3">
+        <button class="btn btn-secondary" id="modeToggle"><i class="bi bi-moon-fill"></i> Dark/Light Mode</button>
+    </div>
+
+    <!-- Header with category descriptions -->
+    <div class="card shadow mb-4 p-4">
+        <h2 class="text-center mb-3">आरक्षण कैलकुलेटर</h2>
+        <div class="row text-center">
+            <div class="col-md-2 mb-2"><span class="badge bg-warning">OBC</span><br>Other Backward Classes – 27%</div>
+            <div class="col-md-2 mb-2"><span class="badge bg-success">SC</span><br>Scheduled Castes – 21%</div>
+            <div class="col-md-2 mb-2"><span class="badge bg-info text-dark">ST</span><br>Scheduled Tribes – 2%</div>
+            <div class="col-md-2 mb-2"><span class="badge bg-danger">EWS</span><br>Economically Weaker Section – 10%</div>
+            <div class="col-md-2 mb-2"><span class="badge bg-primary">UR</span><br>Unreserved / General Category</div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4 p-4">
+        <div class="mb-3">
+            <label class="form-label fw-bold">कुल पद (Total Vacancies)</label>
+            <input type="text" id="total" class="form-control form-control-lg" placeholder="कुल रिक्तियाँ दर्ज करें">
+        </div>
+        <div class="d-flex gap-2 mb-4">
+            <button class="btn btn-success btn-lg w-100" id="calculateBtn"><i class="bi bi-calculator-fill"></i> Calculate</button>
+            <button class="btn btn-warning btn-lg w-100" id="downloadBtn"><i class="bi bi-download"></i> Download CSV</button>
+        </div>
+
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered text-center align-middle" id="reservationTable">
+                <thead>
+                    <tr>
+                        <th>श्रेणी</th>
+                        <th>कुल सीट</th>
+                        <th><i class="bi bi-gender-female"></i> महिला 20%</th>
+                        <th><i class="bi bi-wheelchair"></i> दिव्यांग 4%</th>
+                        <th><i class="bi bi-person-badge"></i> Ex-Serviceman 5%</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="table-warning"><td id="obcName">OBC – 27%</td><td id="obc"></td><td id="obcW"></td><td id="obcD"></td><td id="obcE"></td></tr>
+                    <tr class="table-success"><td id="scName">SC – 21%</td><td id="sc"></td><td id="scW"></td><td id="scD"></td><td id="scE"></td></tr>
+                    <tr class="table-info"><td id="stName">ST – 2%</td><td id="st"></td><td id="stW"></td><td id="stD"></td><td id="stE"></td></tr>
+                    <tr class="table-danger"><td id="ewsName">EWS – 10%</td><td id="ews"></td><td id="ewsW"></td><td id="ewsD"></td><td id="ewsE"></td></tr>
+                    <tr class="table-primary"><td id="urName">UR</td><td id="ur"></td><td id="urW"></td><td id="urD"></td><td id="urE"></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <canvas id="reservationChart" height="150"></canvas>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
